@@ -35,8 +35,7 @@ public class BuddyEntity extends PathfinderMob {
         return Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 20.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.30D)
-                .add(Attributes.FOLLOW_RANGE, 32.0D)
-                .add(Attributes.STEP_HEIGHT, 1.0D);
+                .add(Attributes.FOLLOW_RANGE, 32.0D);
     }
 
     @Override
@@ -119,7 +118,7 @@ public class BuddyEntity extends PathfinderMob {
             }
             if (target != null) {
                 getLookControl().setLookAt(target, 30.0F, 30.0F);
-                if (tickCount % 10 == 0) {
+                if (BuddyEntity.this.tickCount % 10 == 0) {
                     getNavigation().moveTo(target, 1.15D);
                 }
             }
